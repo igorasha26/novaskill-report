@@ -66,4 +66,4 @@ python3 -m http.server 8000
 
 ## Публикация
 
-Сайт публикуется через GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`.
+Сайт публикуется через GitHub Pages
