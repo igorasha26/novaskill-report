@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Базовые стили: сброс, типографика, общие утилиты.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: 16px/1.55 var(--font-body);
+  overflow-x: clip;
+}
+
+/* Типографика */
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(32px, 4.6vw, 52px);
+  line-height: 1.05;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.08;
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+p {
+  max-width: 68ch;
+  margin: 0 0 12px;
+}
+
+/* Фокус с клавиатуры */
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Утилиты */
+
+.lead {
+  font-size: 17px;
+  color: var(--color-muted);
+}
+
+.caption {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}

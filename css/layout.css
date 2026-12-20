@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Раскладка: секции, контейнер, колонки.
+   ========================================================================== */
+
+.section {
+  padding-block: var(--section-padding);
+  padding-inline: var(--gutter);
+}
+
+.section--bordered {
+  border-top: 1px solid var(--color-line);
+}
+
+.container {
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+/* Две равные колонки, на узких экранах — одна */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+/* Заголовок секции с элементом управления справа */
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

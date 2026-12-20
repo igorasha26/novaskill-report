@@ -1,0 +1,342 @@
+/* ==========================================================================
+   Стили конкретных блоков страницы, сверху вниз.
+   ========================================================================== */
+
+/* --- 1. Первый экран ---------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: min(100vh, 820px);
+}
+
+.hero__main,
+.hero__verdict {
+  padding: clamp(28px, 5vw, 72px) var(--gutter);
+}
+
+.hero__controls {
+  margin-top: 28px;
+}
+
+.hero__verdict {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  background: var(--color-accent-field);
+  color: var(--color-accent-ink);
+}
+
+.hero__verdict-label {
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.hero__headcount {
+  font-family: var(--font-display);
+  font-size: clamp(110px, 17vw, 220px);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+.hero__button {
+  align-self: flex-start;
+}
+
+/* Разбивка штата под большой цифрой */
+
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 2px solid currentColor;
+}
+
+.breakdown b {
+  display: block;
+  font: 700 30px/1 var(--font-display);
+}
+
+.breakdown span {
+  font-size: 13px;
+}
+
+/* KPI выбранного месяца */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.kpis .number {
+  font-size: clamp(38px, 5vw, 56px);
+}
+
+.kpis small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.kpis__delta {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpis {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .kpis > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --- 2. Поток: сутки ---------------------------------------------------- */
+
+.flow-bars {
+  margin-top: 24px;
+}
+
+.day-strip {
+  position: relative;
+  height: 64px;
+  margin: 34px 0 8px;
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+/* 18:30 = 77,08% суток, 4 часа = 16,67% суток */
+.day-strip__evening {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 77.08%;
+  width: 16.67%;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--color-bar);
+  color: var(--color-bg);
+  font: 700 20px var(--font-display);
+}
+
+.day-strip__evening::before {
+  content: "18:30–22:30";
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-ink);
+  font: 600 13px var(--font-body);
+  white-space: nowrap;
+}
+
+.day-strip__ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* --- 4. Воронка --------------------------------------------------------- */
+
+.funnel__result {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 10vw, 120px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.funnel__caption {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* --- 5. Расчёт штата ---------------------------------------------------- */
+
+.calc {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 24px;
+  border-top: 2px solid var(--color-ink);
+}
+
+.calc__step {
+  padding: 18px 16px;
+  border-right: 1px solid var(--color-line);
+}
+
+.calc__step:first-child {
+  padding-left: 0;
+}
+
+.calc__step:last-child {
+  border-right: 0;
+  background: var(--color-accent-field);
+  color: var(--color-accent-ink);
+}
+
+.calc__step .number {
+  font-size: clamp(44px, 6vw, 72px);
+}
+
+.calc__step p {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.calc__formula {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+@media (max-width: 760px) {
+  .calc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .calc__step {
+    padding-left: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .calc__step:last-child {
+    padding-left: 16px;
+  }
+}
+
+/* Симулятор «менеджеров в смене» */
+
+.simulator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-top: 40px;
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.simulator label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.simulator__slider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.simulator__slider input[type="range"] {
+  flex: 1;
+  height: 44px;
+  accent-color: #1f8f55;
+}
+
+.simulator__note {
+  margin-top: 8px;
+}
+
+.simulator__value {
+  font: 700 clamp(64px, 9vw, 96px)/1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.metrics b {
+  display: block;
+  font: 700 26px/1.1 var(--font-display);
+}
+
+.metrics span {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 860px) {
+  .simulator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- 6. Решение --------------------------------------------------------- */
+
+.decision {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.decision .lead {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.decision__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.decision__steps li {
+  padding-top: 14px;
+  border-top: 2px solid var(--color-mint);
+  counter-increment: step;
+}
+
+.decision__steps li::before {
+  content: "Шаг " counter(step);
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-mint);
+}
+
+.decision__button {
+  margin-top: 28px;
+}
+
+@media (max-width: 760px) {
+  .decision__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Подвал ------------------------------------------------------------- */
+
+.footer {
+  padding: 28px var(--gutter);
+  font-size: 13px;
+  color: var(--color-muted);
+}
